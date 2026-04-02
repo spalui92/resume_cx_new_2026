@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharmistha Palui — CX & Operations Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+<style>
+  /* ─── TOKENS ─────────────────────────────────────── */
+  :root {
+    --bg:       #0e0d0b;
+    --bg2:      #141310;
+    --surface:  #1c1a16;
+    --border:   #2a2720;
+    --gold:     #c8963e;
+    --gold-lt:  #e4b86a;
+    --rust:     #b5541e;
+    --text:     #e8e2d6;
+    --muted:    #7a7367;
+    --dim:      #3d3a34;
+    --white:    #f5f1ea;
+    --ff-disp:  'Bebas Neue', sans-serif;
+    --ff-serif: 'DM Serif Display', serif;
+    --ff-body:  'DM Sans', sans-serif;
+  }
+
+  /* ─── RESET ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* ─── GRAIN OVERLAY ──────────────────────────────── */
+  #grain {
+    pointer-events: none;
+    position: fixed;
+    inset: -200%;
+    width: 400%;
+    height: 400%;
+    z-index: 9999;
+    opacity: .028;
+    will-change: transform;
+  }
+
+  /* ─── CUSTOM CURSOR ──────────────────────────────── */
+  #cursor-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%,-50%);
+    transition: width .15s, height .15s, opacity .15s;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,150,62,.45);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .08s linear, width .2s, height .2s, border-color .2s;
+  }
+  body:has(a:hover) #cursor-dot,
+  body:has(button:hover) #cursor-dot { width: 14px; height: 14px; background: var(--gold-lt); }
+  body:has(a:hover) #cursor-ring,
+  body:has(button:hover) #cursor-ring { width: 52px; height: 52px; border-color: var(--gold); }
+
+  /* ─── SCROLLBAR ──────────────────────────────────── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── PROGRESS BAR ───────────────────────────────── */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rust), var(--gold));
+    width: 0%;
+    z-index: 1000;
+    transition: width .1s linear;
+  }
+
+  /* ─── NAV ────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(14,13,11,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-logo {
+    font-family: var(--ff-disp);
+    font-size: 1.4rem;
+    letter-spacing: .12em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.4rem;
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links a {
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width .25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: .75rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: .45rem 1.1rem;
+    transition: background .2s, color .2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+  /* ─── HERO ───────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-line {
+    position: absolute;
+    top: 0; right: 8%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, var(--border) 30%, var(--border) 70%, transparent 100%);
+  }
+  .hero-bg-line:nth-child(2) { right: 30%; opacity: .4; }
+  .hero-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp .7s .2s forwards;
+  }
+  .hero-name {
+    font-family: var(--ff-disp);
+    font-size: clamp(5rem, 13vw, 13rem);
+    line-height: .88;
+    letter-spacing: .02em;
+    color: var(--white);
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp .8s .35s forwards;
+  }
+  .hero-name span { color: var(--gold); display: block; }
+  .hero-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 2.4rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp .7s .55s forwards;
+  }
+  .hero-title {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.4;
+  }
+  .hero-title em { color: var(--text); font-style: normal; }
+  .hero-stats {
+    display: flex;
+    gap: 2.4rem;
+  }
+  .stat {
+    text-align: right;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .stat:nth-child(1) { animation: fadeUp .6s .75s forwards; }
+  .stat:nth-child(2) { animation: fadeUp .6s .87s forwards; }
+  .stat:nth-child(3) { animation: fadeUp .6s .99s forwards; }
+  .stat:nth-child(4) { animation: fadeUp .6s 1.11s forwards; }
+  .stat-val {
+    font-family: var(--ff-disp);
+    font-size: 2rem;
+    letter-spacing: .05em;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 3rem;
+    font-size: .65rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--dim);
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    opacity: 0;
+    animation: fadeUp .5s 1.4s forwards;
+  }
+  .hero-scroll-hint::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--dim);
+  }
+
+  /* ─── SECTION BASE ───────────────────────────────── */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: .68rem;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .8rem;
+  }
+  .section-heading {
+    font-family: var(--ff-disp);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    letter-spacing: .04em;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 4rem;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 3rem;
+    max-width: calc(100% - 6rem);
+  }
+
+  /* ─── ABOUT ──────────────────────────────────────── */
+  #about { max-width: 1200px; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-copy p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+  }
+  .about-copy p:last-child { margin-bottom: 0; }
+  .about-copy strong { color: var(--gold); font-weight: 500; }
+  .about-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 2rem;
+  }
+  .pill {
+    font-size: .7rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: .35rem .85rem;
+    transition: border-color .2s, color .2s;
+  }
+  .pill:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.4rem;
+  }
+  .contact-block h3 {
+    font-family: var(--ff-disp);
+    font-size: 1.6rem;
+    letter-spacing: .08em;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .88rem;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .contact-item:last-of-type { border-bottom: none; }
+  .contact-item:hover { color: var(--text); }
+  .contact-icon {
+    width: 30px;
+    text-align: center;
+    color: var(--gold);
+    font-size: .9rem;
+  }
+  .availability-badge {
+    margin-top: 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,150,62,.3);
+    padding: .5rem 1rem;
+    background: rgba(200,150,62,.05);
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* ─── EXPERIENCE ─────────────────────────────────── */
+  #experience { max-width: 1200px; }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 3.2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s, transform .6s;
+  }
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-meta { position: relative; }
+  .exp-co {
+    font-family: var(--ff-disp);
+    font-size: 1.5rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: .3rem;
+  }
+  .exp-dates {
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: .5rem;
+  }
+  .exp-tag {
+    display: inline-block;
+    font-size: .62rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border: 1px solid rgba(181,84,30,.4);
+    padding: .2rem .6rem;
+    margin-top: .3rem;
+  }
+  .exp-role {
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .exp-bullets { display: flex; flex-direction: column; gap: .6rem; }
+  .exp-bullets li {
+    font-size: .9rem;
+    color: var(--text);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: .75rem;
+    top: .15em;
+  }
+  .exp-bullets li strong {
+    color: var(--gold-lt);
+    font-weight: 500;
+  }
+  .exp-note {
+    font-size: .78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 1rem;
+    padding-top: .8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── EDUCATION ──────────────────────────────────── */
+  #education { max-width: 1200px; }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .5s, transform .5s, border-color .25s;
+  }
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+  .edu-card:hover { border-color: var(--dim); }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .35s;
+  }
+  .edu-card:hover::before { transform: scaleY(1); }
+  .edu-degree {
+    font-family: var(--ff-disp);
+    font-size: 1.3rem;
+    letter-spacing: .07em;
+    color: var(--white);
+    margin-bottom: .3rem;
+  }
+  .edu-inst {
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .6rem;
+  }
+  .edu-status {
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .9rem;
+  }
+  .edu-status.ongoing { color: var(--rust); }
+  .edu-detail {
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── SKILLS ─────────────────────────────────────── */
+  #skills { max-width: 1200px; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+  .skill-cat {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s, transform .5s;
+  }
+  .skill-cat.visible { opacity: 1; transform: translateY(0); }
+  .skill-cat-title {
+    font-size: .68rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-list li {
+    font-size: .88rem;
+    color: var(--text);
+    padding: .5rem 0;
+    border-bottom: 1px solid rgba(42,39,32,.6);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    transition: color .2s;
+  }
+  .skill-list li:hover { color: var(--gold-lt); }
+  .skill-list li::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tools-row {
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+  }
+  .tools-label {
+    font-size: .68rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .tools-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+  }
+  .tool-chip {
+    font-size: .78rem;
+    letter-spacing: .1em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: .5rem 1.1rem;
+    transition: border-color .2s, color .2s, background .2s;
+    cursor: default;
+  }
+  .tool-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(200,150,62,.06);
+  }
+  .tool-chip.learning {
+    color: var(--muted);
+    border-style: dashed;
+    font-style: italic;
+  }
+  .tool-chip.learning::after { content: ' *'; color: var(--rust); }
+
+  /* ─── PHILOSOPHY / FOOTER ────────────────────────── */
+  #footer-section {
+    border-top: 1px solid var(--border);
+    padding: 5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .philosophy-block {
+    max-width: 540px;
+  }
+  .philosophy-block blockquote {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+  .philosophy-block cite {
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .footer-right {
+    text-align: right;
+  }
+  .footer-name {
+    font-family: var(--ff-disp);
+    font-size: 2.4rem;
+    letter-spacing: .1em;
+    color: var(--dim);
+  }
+  .footer-tagline {
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: .4rem;
+  }
+  .footer-copyright {
+    text-align: center;
+    padding: 1.5rem 3rem 2.5rem;
+    font-size: .68rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* ─── ANIMATIONS ─────────────────────────────────── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.75); }
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    #footer-section { padding: 3rem 1.5rem; flex-direction: column; text-align: left; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- GRAIN -->
+<canvas id="grain"></canvas>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">SP</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+  </div>
+  <a class="nav-cta" href="mailto:sharmisthapalui@outlook.com">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line"></div>
+  <p class="hero-eyebrow">CX &amp; Operations Specialist · Available for Hire</p>
+  <h1 class="hero-name">
+    Sharmistha
+    <span>Palui</span>
+  </h1>
+  <div class="hero-title-row">
+    <p class="hero-title">
+      Turning <em>100K+ interactions</em> into cleaner workflows,<br/>
+      faster resolutions, and systems that <em>actually hold.</em>
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-val">100K+</span>
+        <span class="stat-label">Interactions</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">93%</span>
+        <span class="stat-label">Avg CSAT</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">3+</span>
+        <span class="stat-label">Years in CX</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">2–3m</span>
+        <span class="stat-label">Avg Handle Time</span>
+      </div>
+    </div>
+  </div>
+  <p class="hero-scroll-hint">Scroll to explore</p>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Profile</p>
+  <h2 class="section-heading">The Intersection<br/>of CX, Data &amp; Ops</h2>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>Customer experience professional with <strong>3+ years in high-volume, complex environments</strong> — I specialise in spotting patterns in the chaos, translating them into clear stories, and getting product, ops, and marketing on the same page to actually fix things, not just patch them.</p>
+      <p>From cutting handling time to shaping onboarding content and mentoring new teammates, I blend <strong>data, empathy, and a calm-on-the-outside, nerd-on-the-inside approach</strong> to CX. My sweet spot is where sharp processes, thoughtful customer journeys, and ambitious growth targets all sit at the same table.</p>
+      <p>I complemented my operational track record with a <strong>MAJMC from Chandigarh University</strong> alongside certifications in Data Analytics and Digital Marketing — skills I bring directly into CX ops work.</p>
+      <div class="about-pills">
+        <span class="pill">Process Design</span>
+        <span class="pill">Root Cause Analysis</span>
+        <span class="pill">CX Strategy</span>
+        <span class="pill">Escalation Management</span>
+        <span class="pill">Data Storytelling</span>
+        <span class="pill">Cross-functional Ops</span>
+      </div>
+    </div>
+    <div>
+      <div class="contact-block">
+        <h3>Let's Connect</h3>
+        <a class="contact-item" href="mailto:sharmisthapalui@outlook.com">
+          <span class="contact-icon">✉</span>
+          sharmisthapalui@outlook.com
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/sharmistha-palui" target="_blank">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/sharmistha-palui
+        </a>
+        <a class="contact-item" href="https://github.com/spalui92" target="_blank">
+          <span class="contact-icon">⌥</span>
+          github.com/spalui92
+        </a>
+        <div class="availability-badge">
+          <span class="badge-dot"></span>
+          Available for CX Ops Roles
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work History</p>
+  <h2 class="section-heading">Experience</h2>
+  <div class="exp-list">
+
+    <!-- Ultrahuman -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-co">Ultrahuman</span>
+        <span class="exp-dates">Jun 2025 – Aug 2025</span>
+        <span class="exp-tag">Contract</span>
+      </div>
+      <div>
+        <p class="exp-role">User Experience Athlete</p>
+        <ul class="exp-bullets">
+          <li>Managed daily user feedback loops for a health-tech wearable, categorising and prioritising operational bottlenecks by frequency and user impact</li>
+          <li>Analysed onboarding journey data using <strong>GA4</strong> and <strong>Excel</strong> to surface friction points, delivering structured findings to product via <strong>Notion</strong></li>
+          <li>Escalated product bugs with supporting data and user impact context, influencing prioritisation in sprint planning</li>
+          <li>Maintained SLA compliance and top-tier service standards on <strong>Kustomer</strong>, resolving support tickets with high resolution accuracy</li>
+          <li>Closed the feedback loop between user-reported issues and product fixes through cross-functional collaboration with product and ops teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Club Feast -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-co">Club Feast</span>
+        <span class="exp-dates">Dec 2024 – Jan 2025</span>
+        <span class="exp-tag">Freelance</span>
+      </div>
+      <div>
+        <p class="exp-role">City Ops Analyst</p>
+        <ul class="exp-bullets">
+          <li>Coordinated full-time operations for a food-tech platform, managing logistics and customer support across active delivery zones</li>
+          <li>Tracked delivery performance for 4–5 partners using <strong>Google Sheets</strong>, identifying high-error zones and actioning fixes</li>
+          <li>Reduced customer wait times by restructuring the escalation matrix for complex queries, improving first-response routing</li>
+          <li>Documented SOPs for new delivery regions, standardising handoff protocols between delivery partners and the support team</li>
+          <li>Managed stakeholder comms across delivery partners and end-users via <strong>Outlook</strong> and <strong>Slack</strong>, ensuring SLA adherence</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Amazon -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-co">Amazon</span>
+        <span class="exp-dates">Mar 2022 – Nov 2024</span>
+        <span class="exp-tag">2.9 Years</span>
+      </div>
+      <div>
+        <p class="exp-role">Senior Associate, Selling Partner Support (T4 — Specialist Resolver)</p>
+        <ul class="exp-bullets">
+          <li>Resolved <strong>80–100 tickets daily</strong> across specialised resolver groups, maintaining <strong>90–95% CSAT</strong> across a 2.9-year tenure in one of the highest-complexity support tiers</li>
+          <li>Identified and escalated ~10 recurring system-level issues to the operations team, measurably reducing repetitive ticket volume across queues</li>
+          <li>Mentored 3–4 new associates on CRM workflows, communication protocols, and quality standards during onboarding cycles</li>
+          <li>Owned high-priority escalations end-to-end as the primary point of contact for multi-step, complex customer issues requiring cross-team coordination</li>
+          <li>Leveraged internal CRM tools and <strong>Excel</strong> to track issue patterns, surface trends, and support team-level performance reviews</li>
+          <li>Consistently exceeded individual KPIs for efficiency, resolution accuracy, and quality across all assigned queues — placing in the top tier within the resolver group</li>
+        </ul>
+        <p class="exp-note">T4 = Senior Specialist tier within Amazon SPS, handling escalated and edge-case seller issues outside standard support scope.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-heading">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <p class="edu-degree">MAJMC</p>
+      <p class="edu-inst">Chandigarh University</p>
+      <p class="edu-status ongoing">Ongoing · Expected 2026</p>
+      <p class="edu-detail">Digital storytelling, audience engagement, and media analytics — directly applied to CX content strategy and user communication design.</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">Certified Digital Marketing</p>
+      <p class="edu-inst">Digital Vidya · CDMM</p>
+      <p class="edu-status">Completed</p>
+      <p class="edu-detail">SEO, SEM, Social Media Strategy, Analytics, Content Marketing, and Conversion Optimisation.</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">Data Analytics</p>
+      <p class="edu-inst">Metvy · IIM-B Backed</p>
+      <p class="edu-status">Completed</p>
+      <p class="edu-detail">Statistical Analysis, Data Visualisation, Business Intelligence, and Python Fundamentals.</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">BA History (Honours)</p>
+      <p class="edu-inst">IGNOU</p>
+      <p class="edu-status">Completed</p>
+      <p class="edu-detail">Modern Indian History, Research Methodology, Critical Analysis — built the analytical backbone that feeds directly into process work.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Competencies</p>
+  <h2 class="section-heading">Skills &amp; Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <p class="skill-cat-title">CX &amp; Operations</p>
+      <ul class="skill-list">
+        <li>Customer Experience Management</li>
+        <li>Escalation &amp; Queue Management</li>
+        <li>SLA Monitoring &amp; Compliance</li>
+        <li>Process Documentation &amp; SOPs</li>
+        <li>Onboarding Support &amp; Enablement</li>
+        <li>Root Cause Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-title">Data &amp; Communication</p>
+      <ul class="skill-list">
+        <li>User Feedback Analysis</li>
+        <li>Data Reporting — Excel, GA4</li>
+        <li>Cross-functional Stakeholder Mgmt</li>
+        <li>CRM Management — Kustomer</li>
+        <li>Sprint Collaboration &amp; Bug Triage</li>
+        <li>Structured Written Communication</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-title">Adjacent Strengths</p>
+      <ul class="skill-list">
+        <li>SEO &amp; Content Strategy</li>
+        <li>Digital Marketing Analytics</li>
+        <li>Media &amp; Audience Storytelling</li>
+        <li>Workflow Automation — n8n</li>
+        <li>Statistical Data Analysis</li>
+        <li>Business Intelligence Reporting</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tools-row">
+    <p class="tools-label">Tools &amp; Platforms</p>
+    <div class="tools-bubbles">
+      <span class="tool-chip">Kustomer</span>
+      <span class="tool-chip">Notion</span>
+      <span class="tool-chip">Google Sheets</span>
+      <span class="tool-chip">Excel</span>
+      <span class="tool-chip">GA4</span>
+      <span class="tool-chip">Slack</span>
+      <span class="tool-chip">Outlook</span>
+      <span class="tool-chip">Jira</span>
+      <span class="tool-chip">n8n</span>
+      <span class="tool-chip learning">SQL</span>
+      <span class="tool-chip learning">Python</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-section">
+  <div class="philosophy-block">
+    <blockquote>"Efficiency is doing things right; effectiveness is doing the right things."</blockquote>
+    <cite>— Peter Drucker · Core Operating Philosophy</cite>
+  </div>
+  <div class="footer-right">
+    <p class="footer-name">SHARMISTHA PALUI</p>
+    <p class="footer-tagline">Data · Process · Customer Experience</p>
+  </div>
+</div>
+<p class="footer-copyright">© 2025 Sharmistha Palui · Built for impact</p>
+
+<!-- ═══════════════ SCRIPTS ═════════════════════════ -->
+<script>
+/* ── GRAIN CANVAS ───────────────────────────────── */
+(function(){
+  const canvas = document.getElementById('grain');
+  const ctx = canvas.getContext('2d');
+  let w, h, imageData, data;
+  function resize(){
+    w = canvas.width  = window.innerWidth  * 1.1 * 4;
+    h = canvas.height = window.innerHeight * 1.1 * 4;
+    imageData = ctx.createImageData(w, h);
+    data = imageData.data;
+  }
+  function generateNoise(){
+    for(let i=0;i<data.length;i+=4){
+      const v = Math.random()*255|0;
+      data[i]=data[i+1]=data[i+2]=v;
+      data[i+3]=255;
+    }
+    ctx.putImageData(imageData,0,0);
+  }
+  let t=0;
+  function animate(){
+    if(t%2===0) generateNoise();
+    const x=Math.random()*20-10, y=Math.random()*20-10;
+    canvas.style.transform=`translate(${x}px,${y}px)`;
+    t++;
+    requestAnimationFrame(animate);
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  animate();
+})();
+
+/* ── CUSTOM CURSOR ──────────────────────────────── */
+(function(){
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    dot.style.left  = e.clientX+'px';
+    dot.style.top   = e.clientY+'px';
+    rx += (e.clientX - rx) * .12;
+    ry += (e.clientY - ry) * .12;
+    ring.style.left = rx+'px';
+    ring.style.top  = ry+'px';
+  });
+  function lerp(){
+    rx += (parseFloat(dot.style.left||0) - rx) * .12;
+    ry += (parseFloat(dot.style.top||0)  - ry) * .12;
+    ring.style.left = rx+'px';
+    ring.style.top  = ry+'px';
+    requestAnimationFrame(lerp);
+  }
+  lerp();
+})();
+
+/* ── SCROLL PROGRESS ────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  const s = document.documentElement;
+  const pct = s.scrollTop/(s.scrollHeight-s.clientHeight)*100;
+  document.getElementById('progress').style.width = pct+'%';
+  document.getElementById('nav').classList.toggle('scrolled', s.scrollTop>40);
+});
+
+/* ── SCROLL REVEAL ──────────────────────────────── */
+(function(){
+  const items = document.querySelectorAll('.exp-item, .edu-card, .skill-cat');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'), i*80);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  items.forEach(el=>io.observe(el));
+})();
+
+/* ── HERO NUMBER COUNTER ────────────────────────── */
+(function(){
+  document.querySelectorAll('.stat-val').forEach(el=>{
+    const text = el.textContent.trim();
+    const num  = parseFloat(text.replace(/[^0-9.]/g,''));
+    const suffix = text.replace(/[0-9.]/g,'').trim();
+    if(!num) return;
+    let start = null;
+    const dur = 1600;
+    const ease = t => t<.5 ? 2*t*t : -1+(4-2*t)*t;
+    function step(ts){
+      if(!start) start=ts;
+      const p = Math.min((ts-start)/dur,1);
+      const v = ease(p)*num;
+      el.textContent = (num%1===0 ? Math.round(v) : v.toFixed(1)) + suffix;
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = text;
+    }
+    setTimeout(()=>requestAnimationFrame(step), 900);
+  });
+})();
+
+/* ── MAGNETIC NAV LINKS ─────────────────────────── */
+document.querySelectorAll('.nav-links a').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top  - r.height/2;
+    el.style.transform = `translate(${x*.25}px,${y*.45}px)`;
+  });
+  el.addEventListener('mouseleave',()=>{
+    el.style.transform='';
+  });
+});
+</script>
+</body>
+</html>
