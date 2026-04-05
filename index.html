@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharmistha Palui — CX & Operations Specialist</title>
+
+<!-- ✦ PERFORMANCE: preconnect before font request -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- ✦ PERFORMANCE: display=swap so text renders immediately with fallback font -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Share+Tech+Mono&family=Courier+Prime:wght@700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ─── TOKENS ─────────────────────────────────────── */
+  :root {
+    --bg:       #0e0d0b;
+    --bg2:      #141310;
+    --surface:  #1c1a16;
+    --border:   #2a2720;
+    --gold:     #c8963e;
+    --gold-lt:  #e4b86a;
+    --rust:     #b5541e;
+    --text:     #e8e2d6;
+    --muted:    #7a7367;
+    --dim:      #3d3a34;
+    --white:    #f5f1ea;
+    --ff-disp:  'Bebas Neue', sans-serif;
+    --ff-serif: 'DM Serif Display', serif;
+    --ff-body:  'DM Sans', sans-serif;
+  }
+
+  /* ─── RESET ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    /* cursor: none only on non-touch devices — set via JS */
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* ─── GRAIN OVERLAY ──────────────────────────────── */
+  /* ✦ PERFORMANCE: CSS-only grain via SVG filter — zero JS, zero rAF,
+     visually identical, uses GPU compositing instead of CPU pixel-writes */
+  #grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    opacity: .032;
+    /* SVG turbulence grain — GPU-composited, no JS loop needed */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    /* Subtle drift animation — CSS only, no rAF */
+    animation: grainDrift 8s steps(10, end) infinite;
+    will-change: transform;
+  }
+  @keyframes grainDrift {
+    0%   { transform: translate(0,0); }
+    10%  { transform: translate(-2%,-3%); }
+    20%  { transform: translate(3%,1%); }
+    30%  { transform: translate(-1%,4%); }
+    40%  { transform: translate(4%,-2%); }
+    50%  { transform: translate(-3%,3%); }
+    60%  { transform: translate(2%,-4%); }
+    70%  { transform: translate(-4%,2%); }
+    80%  { transform: translate(3%,-1%); }
+    90%  { transform: translate(-2%,4%); }
+    100% { transform: translate(0,0); }
+  }
+
+  /* ─── CUSTOM CURSOR (desktop only) ──────────────── */
+  #cursor-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%,-50%);
+    transition: width .15s, height .15s, opacity .15s;
+    /* hidden until JS confirms non-touch */
+    display: none;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,150,62,.45);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, border-color .2s;
+    display: none;
+  }
+  /* Cursor expansion on hover */
+  body.has-cursor #cursor-dot { display: block; }
+  body.has-cursor #cursor-ring { display: block; }
+  body.has-cursor { cursor: none; }
+  body.has-cursor:has(a:hover) #cursor-dot,
+  body.has-cursor:has(button:hover) #cursor-dot { width: 14px; height: 14px; background: var(--gold-lt); }
+  body.has-cursor:has(a:hover) #cursor-ring,
+  body.has-cursor:has(button:hover) #cursor-ring { width: 52px; height: 52px; border-color: var(--gold); }
+
+  /* ─── SCROLLBAR ──────────────────────────────────── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── PROGRESS BAR ───────────────────────────────── */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rust), var(--gold));
+    width: 0%;
+    z-index: 1000;
+    transition: width .1s linear;
+    will-change: width;
+  }
+
+  /* ─── NAV ────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .55rem 2.4rem;
+    background: rgba(14,13,11,.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+
+  .nav-logo {
+    font-family: var(--ff-disp);
+    font-size: 1.4rem;
+    letter-spacing: .12em;
+    color: var(--gold);
+  }
+  .logo-wrap {
+    position: relative;
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-orbits {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+  .orbit-1 { animation: orbitSpin 8s linear infinite; transform-origin: 40px 40px; }
+  .orbit-2 { animation: orbitSpin 5s linear infinite reverse; transform-origin: 40px 40px; }
+  .dot-outer { transform-origin: 40px 40px; animation: orbitSpin 8s linear infinite; }
+  .dot-inner { transform-origin: 40px 40px; animation: orbitSpin 5s linear infinite reverse; }
+  @keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .logo-text {
+    position: relative; z-index: 1;
+    font-family: var(--ff-disp);
+    font-size: 1.3rem; letter-spacing: .12em;
+    color: var(--gold);
+  }
+
+  /* Nav links — hidden on desktop, drawer only */
+  .nav-links { display: none; }
+  /* CTA — hidden everywhere, moved to drawer */
+  .nav-cta { display: none; }
+
+  /* ─── NAV TICKER ─────────────────────────────────── */
+  /* Always centred, every breakpoint */
+  .nav-ticker {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 502;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+  .nav-ticker-inner {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border: 1px solid rgba(200,150,62,.35);
+    border-radius: 6px;
+    padding: .48rem 1.2rem;
+    background: rgba(20,19,16,.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 20px rgba(200,150,62,.1), inset 0 1px 0 rgba(200,150,62,.08);
+    min-width: 220px;
+  }
+  .nav-ticker-sep {
+    width: 1.5px;
+    height: 28px;
+    background: rgba(200,150,62,.2);
+    flex-shrink: 0;
+  }
+  .nav-ticker-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #3ecf6e;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(62,207,110,.9);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .nav-ticker-text {
+    display: flex; flex-direction: column;
+    line-height: 1.15; gap: .06rem;
+    align-items: flex-start;
+  }
+  .nav-ticker-label {
+    font-size: .52rem; letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: var(--ff-body);
+  }
+  .nav-ticker-count {
+    font-size: .92rem; letter-spacing: .06em;
+    font-family: 'Share Tech Mono', monospace; font-weight: 400;
+    color: var(--gold-lt);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ─── HAMBURGER — always shown ───────────────────── */
+  .nav-burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: .35rem;
+    z-index: 600;
+  }
+  .nav-burger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: transform .3s, opacity .3s;
+  }
+  .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2) { opacity: 0; }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Nav drawer — fullscreen overlay, all sizes */
+  .nav-drawer {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(14,13,11,.97);
+    z-index: 490;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+  }
+  .nav-drawer.open { opacity: 1; pointer-events: all; visibility: visible; }
+  .nav-drawer a {
+    font-family: var(--ff-disp);
+    font-size: 3rem; letter-spacing: .1em;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .nav-drawer a:hover { color: var(--gold); }
+  .nav-drawer .drawer-cta {
+    font-family: var(--ff-body);
+    font-size: .82rem; letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: .55rem 1.4rem;
+    margin-top: .8rem;
+    transition: background .2s, color .2s;
+  }
+  .nav-drawer .drawer-cta:hover { background: var(--gold); color: var(--bg); }
+
+  /* ─── HERO ───────────────────────────────────────── */
+  #hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 56px 3rem 1.5rem; /* 56px = nav height */
+    position: relative;
+    overflow: hidden;
+  }
+  /* eyebrow → name → title → stats — all in one column */
+  .hero-name-block {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+  /* Stack: marquee first, then hero-bottom grows to fill, scroll hint last */
+  .hero-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    margin-top: 2rem; /* small nudge — not greedy like auto */
+  }
+  /* Bottom row: name left aligned with stats bottom-right */
+  .hero-title-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp .7s .55s forwards;
+  }
+  .hero-bg-line {
+    position: absolute;
+    top: 0; right: 3%;
+    width: 1.5px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, var(--border) 30%, var(--border) 70%, transparent 100%);
+    z-index: 0;
+  }
+  .hero-bottom, .hero-marquee-wrap, .hero-scroll-hint {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-bg-line:nth-child(2) { right: 22%; opacity: .4; }
+  .hero-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .2rem;
+    display: block;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp .7s .2s forwards;
+  }
+  .hero-name {
+    font-family: var(--ff-disp);
+    font-size: clamp(3.2rem, 7vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .04em;
+    display: block;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-lt) 40%, var(--gold) 65%, var(--rust) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp .8s .35s forwards;
+  }
+  .hero-name span { display: block; }
+  .hero-name::before {
+    content: '';
+    display: inline-block;
+    width: 1.5px;
+    height: .82em;
+    background: linear-gradient(to bottom, var(--gold-lt), var(--rust));
+    margin-right: .55rem;
+    vertical-align: middle;
+    opacity: .9;
+    box-shadow: 0 0 6px rgba(200,150,62,.6);
+    flex-shrink: 0;
+  }
+  .hero-title {
+    font-family: var(--ff-body);
+    font-style: normal;
+    font-size: clamp(.88rem, 1.2vw, 1.1rem);
+    color: var(--muted);
+    line-height: 1.75;
+    white-space: normal;
+    word-wrap: break-word;
+    font-weight: 300;
+    margin-top: .55rem;
+    margin-bottom: .9rem;
+  }
+  .hero-title strong { color: var(--text); font-weight: 500; }
+  .title-highlight {
+    color: var(--gold);
+    font-weight: 500;
+    position: relative;
+    display: inline-block;
+  }
+  .title-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+  }
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    border: 1px solid var(--border);
+    background: rgba(28,26,22,0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
+    width: 100%;
+    flex: none;
+    margin-top: 2.2rem;
+  }
+  .stat {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    flex: 1;
+    padding: 1.1rem 1.4rem .9rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .18rem;
+  }
+  .stat + .stat::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 20%; bottom: 20%;
+    width: 1.5px;
+    background: var(--border);
+  }
+  .stat:nth-child(1) { animation: fadeUp .6s .1s forwards; }
+  .stat:nth-child(2) { animation: fadeUp .6s .2s forwards; }
+  .stat:nth-child(3) { animation: fadeUp .6s .3s forwards; }
+  .stat:nth-child(4) { animation: fadeUp .6s .4s forwards; }
+  .stat:nth-child(5) { animation: fadeUp .6s .5s forwards; }
+  .stat:nth-child(6) { animation: fadeUp .6s .6s forwards; }
+  .stat-val {
+    font-family: var(--ff-disp);
+    font-size: 2.2rem;
+    letter-spacing: .05em;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-icon {
+    display: block;
+    color: var(--gold);
+    opacity: .55;
+    margin-bottom: .22rem;
+    line-height: 1;
+  }
+  .stat-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .stat-label {
+    font-size: .62rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ─── HERO MARQUEE ───────────────────────────────── */
+  /* In normal flow: renders just below nav, hero-bottom pushes to bottom via margin-top:auto */
+  .hero-marquee-wrap {
+    position: relative;
+    left: -3rem;
+    width: calc(100% + 6rem);
+    overflow: hidden;
+    pointer-events: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp .8s 1.2s forwards;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .hero-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 32s linear infinite;
+  }
+  .hero-marquee-inner {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 1.1rem 0;
+  }
+  .marquee-item {
+    font-family: var(--ff-disp);
+    font-size: clamp(.95rem, 1.8vw, 1.4rem);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding: 0 2.2rem;
+  }
+  .marquee-item.accent {
+    color: var(--gold);
+    opacity: .3;
+  }
+  .marquee-sep {
+    color: var(--border);
+    font-size: .65rem;
+    flex-shrink: 0;
+    padding: 0 .2rem;
+  }
+  @keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .hero-scroll-hint {
+    position: relative;
+    font-size: .62rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--dim);
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    opacity: 0;
+    animation: fadeUp .5s 1.1s forwards;
+    padding-top: .5rem;
+    padding-bottom: .2rem;
+  }
+  .hero-scroll-hint::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--dim);
+  }
+
+  /* ─── SECTION BASE ───────────────────────────────── */
+  section {
+    padding: 5.5rem 3rem 7rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    scroll-margin-top: 64px;
+  }
+  .section-label {
+    font-size: .68rem;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .8rem;
+  }
+  .section-heading {
+    font-family: var(--ff-disp);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    letter-spacing: .04em;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 5rem;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 3rem;
+    max-width: calc(100% - 6rem);
+  }
+
+  /* ─── ABOUT ──────────────────────────────────────── */
+  #about { max-width: 1400px; }
+
+  /* Top strip: large section title spanning full width */
+  .about-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-header-left {
+    flex: 0 0 auto;
+  }
+  .about-header-right {
+    max-width: 480px;
+    font-size: .82rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  /* ── About layout: 2-row design ──
+     Row 1: bio prose (wider) + competency tag list
+     Row 2: contact card box + skills-at-a-glance box
+  ── */
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* ROW 1 — content: bio left, tags right */
+  .about-row-1 {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 4rem;
+    align-items: stretch;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .about-col-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    justify-content: flex-start;
+  }
+  .about-col-bio p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .about-col-bio strong { color: var(--gold); font-weight: 500; }
+
+  /* Tags column — vertical numbered list */
+  .about-col-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: .2rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.6rem 1.8rem;
+  }
+  .about-col-tags-heading {
+    font-size: .58rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-tag-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 0;
+    border-bottom: 1px solid rgba(42,39,32,.7);
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color .2s, padding-left .2s;
+    cursor: default;
+  }
+  .about-tag-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .about-tag-item:hover { color: var(--gold-lt); padding-left: .3rem; }
+  .about-tag-num {
+    font-family: var(--ff-disp);
+    font-size: .85rem;
+    color: var(--dim);
+    letter-spacing: .06em;
+    flex-shrink: 0;
+    width: 1.8rem;
+    transition: color .2s;
+  }
+  .about-tag-item:hover .about-tag-num { color: var(--gold); }
+
+  .about-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  /* Contact card */
+  .about-col-contact {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-block h3 {
+    font-family: var(--ff-disp);
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+  .contact-sub {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .contact-response {
+    font-size: .65rem;
+    letter-spacing: .12em;
+    color: var(--dim);
+    text-transform: uppercase;
+    padding: .7rem 0 .4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Skills-at-a-glance box in about row 2 */
+  .about-skills-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .about-skills-box h3 {
+    font-family: var(--ff-disp);
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+  }
+  .about-skills-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .about-skills-cluster-group {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .about-skills-cluster-label {
+    font-size: .58rem;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-skills-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding-top: .3rem;
+  }
+  .about-skill-chip {
+    font-size: .7rem;
+    letter-spacing: .08em;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: .28rem .7rem;
+    background: var(--bg2);
+    transition: border-color .2s, color .2s;
+    cursor: default;
+  }
+  .about-skill-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .85rem;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .contact-item:last-of-type { border-bottom: none; }
+  .contact-item:hover { color: var(--text); }
+  .contact-icon {
+    width: 28px;
+    text-align: center;
+    color: var(--gold);
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+  .availability-badge {
+    margin-top: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,150,62,.3);
+    padding: .5rem 1rem;
+    background: rgba(200,150,62,.05);
+    width: 100%;
+    justify-content: center;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  /* Old about-grid / about-copy / about-pills no longer used */
+  .about-grid, .about-copy, .about-pills, .pill,
+  .about-right-col { display: contents; }
+
+  /* Subtle corner accent on boxes */
+  .contact-block, .about-skills-box, .about-col-tags {
+    position: relative;
+  }
+  .contact-block::before,
+  .about-skills-box::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 24px; height: 24px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    pointer-events: none;
+  }
+
+  /* ─── EXPERIENCE ─────────────────────────────────── */
+  #experience { max-width: 1400px; }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 3.2rem 0 0 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .6s, transform .6s;
+  }
+  .exp-item.reveal { opacity: 0; transform: translateY(20px); }
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-meta { position: relative; }
+  .exp-co {
+    font-family: var(--ff-disp);
+    font-size: 1.5rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: .3rem;
+  }
+  .exp-dates {
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: .5rem;
+  }
+  .exp-tag {
+    display: inline-block;
+    font-size: .62rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border: 1px solid rgba(181,84,30,.4);
+    padding: .2rem .6rem;
+    margin-top: .3rem;
+  }
+  .exp-role {
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .exp-bullets { display: flex; flex-direction: column; gap: .6rem; }
+  .exp-bullets li {
+    font-size: .9rem;
+    color: var(--text);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: .75rem;
+    top: .15em;
+  }
+  .exp-bullets li strong {
+    color: var(--gold-lt);
+    font-weight: 500;
+  }
+  .exp-note {
+    font-size: .78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 1.6rem;
+    margin-bottom: 1.6rem;
+    padding: .9rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  /* ─── EDUCATION ──────────────────────────────────── */
+  #education { max-width: 1400px; }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .5s, transform .5s, border-color .25s;
+  }
+  .edu-card.reveal { opacity: 0; transform: translateY(18px); }
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+  .edu-card:hover { border-color: var(--dim); }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .35s;
+  }
+  .edu-card:hover::before { transform: scaleY(1); }
+  .edu-degree {
+    font-family: var(--ff-disp);
+    font-size: 1.3rem;
+    letter-spacing: .07em;
+    color: var(--white);
+    margin-bottom: .3rem;
+  }
+  .edu-inst {
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .6rem;
+  }
+  .edu-status {
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .9rem;
+  }
+  .edu-status.ongoing { color: var(--rust); }
+  .edu-detail {
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── SKILLS ─────────────────────────────────────── */
+  #skills { max-width: 1400px; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+    align-items: stretch;
+  }
+  .skill-cat {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .5s, transform .5s;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .skill-cat.reveal { opacity: 0; transform: translateY(16px); }
+  .skill-cat.visible { opacity: 1; transform: translateY(0); }
+  .skill-cat-title {
+    font-size: .68rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-list li {
+    font-size: .88rem;
+    color: var(--text);
+    padding: .5rem 0;
+    border-bottom: 1px solid rgba(42,39,32,.6);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    transition: color .2s;
+  }
+  .skill-list li:hover { color: var(--gold-lt); }
+  .skill-list li::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tools-row {
+    padding-top: 3rem;
+  }
+  .tools-label {
+    font-size: .68rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .tools-bubbles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .tool-chip {
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-align: center;
+    color: var(--text);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: .85rem .6rem;
+    transition: border-color .2s, color .2s, background .2s;
+    cursor: default;
+  }
+  .tool-chip:nth-child(4n) { border-right: none; }
+  .tool-chip:nth-last-child(-n+4):nth-child(4n+1),
+  .tool-chip:nth-last-child(-n+3):nth-child(4n+2),
+  .tool-chip:nth-last-child(-n+2):nth-child(4n+3),
+  .tool-chip:nth-last-child(-n+1):nth-child(4n+4),
+  .tool-chip:nth-last-child(-n+4) { border-bottom: none; }
+  .tool-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(200,150,62,.06);
+  }
+  .tool-chip.learning {
+    color: var(--muted);
+    font-style: normal;
+  }
+  .tool-chip.learning::after { content: ' *'; color: var(--rust); }
+
+  /* ─── PHILOSOPHY / FOOTER ────────────────────────── */
+  .quote-mark {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 1.8em;
+    line-height: 0;
+    vertical-align: -.25em;
+    font-style: normal;
+    opacity: .7;
+    background: linear-gradient(135deg, var(--gold-lt), var(--rust));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .quote-mark.open { margin-right: .12em; }
+  .quote-mark.close { margin-left: .12em; }
+  #footer-section {
+    border-top: 1px solid var(--border);
+    padding: 4rem 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    max-width: 100%;
+  }
+  .philosophy-block {
+    width: 100%;
+    max-width: 100%;
+    background: linear-gradient(135deg, rgba(200,150,62,.07) 0%, rgba(181,84,30,.05) 100%);
+    border: 1px solid rgba(200,150,62,.22);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 2.2rem 2.6rem 2rem;
+    position: relative;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 8px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(200,150,62,.08);
+  }
+  .philosophy-block blockquote {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    line-height: 1.6;
+    margin-bottom: .8rem;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-lt) 55%, var(--gold) 80%, var(--rust) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .philosophy-block blockquote .q-line {
+    display: inline;
+  }
+  .philosophy-block cite {
+    font-size: .62rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-style: normal;
+    white-space: normal;
+    overflow-wrap: break-word;
+    display: block;
+    text-align: center;
+    margin-top: .4rem;
+    padding-top: .9rem;
+    border-top: 1px solid rgba(200,150,62,.15);
+  }
+  .footer-right {
+    text-align: center;
+  }
+  .footer-name {
+    font-family: var(--ff-body);
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .footer-tagline {
+    font-size: .65rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: .3rem;
+  }
+  .footer-copyright {
+    text-align: center;
+    padding: .3rem 3rem .8rem;
+    font-size: .58rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* ─── ANIMATIONS ─────────────────────────────────── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: .5; transform: scale(.75); }
+  }
+
+  /* ─── REDUCE MOTION ──────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .hero-eyebrow, .hero-name, .hero-title-row, .stat,
+    .hero-scroll-hint, .hero-marquee-wrap {
+      opacity: 1;
+      transform: none;
+    }
+    #grain { animation: none; }
+    .hero-marquee-track { animation: none; }
+  }
+
+  /* ────────────────────────────────────────────────────
+     ✦ RESPONSIVE BREAKPOINTS
+  ──────────────────────────────────────────────────── */
+
+  /* ── 1280px ─────────────────────────────────────────── */
+  @media (max-width: 1280px) {
+    .about-row-1 { grid-template-columns: 1fr 300px; gap: 3rem; }
+  }
+
+  /* ── 1024px ─────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    nav { padding: .55rem 1.8rem; }
+    section { padding: 5rem 2rem 6rem; }
+    #hero { padding: 80px 2rem 2rem; }
+    #about { padding-left: 2rem; padding-right: 2rem; }
+    .about-row-1 { grid-template-columns: 1fr 260px; gap: 2.5rem; }
+    .about-row-2 { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-ticker-inner { min-width: 190px; }
+  }
+
+  /* ── 768px: tablets ──────────────────────────────────── */
+  @media (max-width: 768px) {
+    /* Hero: auto height, content-driven, no void */
+    #hero {
+      height: auto;
+      min-height: 0;
+      padding: 64px 1.4rem 2.5rem;
+      justify-content: flex-start;
+    }
+    .hero-marquee-wrap {
+      left: -1.4rem;
+      width: calc(100% + 2.8rem);
+      margin-bottom: .2rem;
+    }
+    .hero-bottom { margin-top: 1.6rem; gap: 0; }
+    .hero-title-row { flex-direction: column; gap: 0; align-items: flex-start; }
+    .hero-name-block { width: 100%; }
+    .hero-name { font-size: clamp(1.8rem, 6.5vw, 4rem); }
+    .hero-eyebrow { font-size: .64rem; letter-spacing: .22em; margin-bottom: .3rem; }
+    .hero-title {
+      font-size: .88rem;
+      line-height: 1.75;
+      margin-top: .6rem;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+    /* Stat bar: 3×2 grid */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 1.4rem;
+    }
+    .stat + .stat::before { display: none; }
+    .stat { border-right: 1px solid var(--border); padding: 1rem .6rem .85rem; }
+    .stat:nth-child(3n) { border-right: none; }
+    .stat:nth-child(4),
+    .stat:nth-child(5),
+    .stat:nth-child(6) { border-top: 1px solid var(--border); }
+    .stat-val { font-size: 1.5rem; }
+    .stat-label { font-size: .52rem; }
+    .hero-scroll-hint { margin-top: 1.4rem; }
+
+    /* Nav ticker smaller */
+    .nav-ticker-inner { min-width: 160px; gap: .5rem; padding: .38rem .85rem; }
+    .nav-ticker-count { font-size: .76rem; }
+
+    /* Sections */
+    section { padding: 3.5rem 1.4rem 4.5rem; }
+    .section-heading { font-size: clamp(2.2rem, 7vw, 3.5rem); margin-bottom: 2.5rem; }
+    .divider { margin: 0 1.4rem; max-width: calc(100% - 2.8rem); }
+
+    /* About */
+    #about { padding-left: 1.4rem; padding-right: 1.4rem; }
+    .about-header { flex-direction: column; align-items: flex-start; gap: .9rem; margin-bottom: 2rem; padding-bottom: 1.8rem; }
+    .about-header-right { text-align: left; font-size: .75rem; }
+    .about-row-1 { grid-template-columns: 1fr; gap: 1.8rem; padding-bottom: 2rem; margin-bottom: 2rem; }
+    .about-col-bio { justify-content: flex-start; }
+    .about-row-2 { grid-template-columns: 1fr; gap: 1.2rem; }
+    .about-col-contact { position: static; }
+    .contact-block { min-height: 0; }
+
+    /* Experience */
+    .exp-item { grid-template-columns: 1fr; gap: .9rem; }
+    .exp-meta { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: baseline; }
+
+    /* Education */
+    .edu-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    /* Footer */
+    #footer-section { padding: 3rem 1.4rem; }
+    .footer-copyright { padding: 1.2rem 1.4rem 2rem; text-align: center; }
+  }
+
+  /* ── 600px: phones ───────────────────────────────────── */
+  @media (max-width: 600px) {
+    /* Nav */
+    nav { padding: .5rem 1rem; }
+    .logo-wrap { width: 36px; height: 36px; }
+    .logo-text { font-size: 1.1rem; }
+    .nav-ticker { display: none; }
+
+    /* Hero: pure content-height, no enforced viewport fill */
+    #hero {
+      height: auto;
+      min-height: 0;
+      padding: 58px 1.1rem 2rem;
+    }
+    .hero-marquee-wrap {
+      left: -1.1rem;
+      width: calc(100% + 2.2rem);
+    }
+    .marquee-item { font-size: 3vw; padding: 0 .8rem; letter-spacing: .1em; }
+    .hero-bottom { margin-top: 1.2rem; }
+    .hero-name { font-size: clamp(1.6rem, 6vw, 3.2rem); }
+    .hero-eyebrow { font-size: .58rem; letter-spacing: .18em; }
+    .hero-title { font-size: .82rem; line-height: 1.7; }
+    .hero-stats { margin-top: 1.1rem; }
+    .stat { padding: .85rem .4rem .75rem; }
+    .stat-val { font-size: 1.25rem; }
+    .stat-label { font-size: .48rem; letter-spacing: .08em; }
+    .stat-icon svg { width: 12px; height: 12px; }
+    .hero-scroll-hint { margin-top: 1.1rem; font-size: .54rem; }
+
+    /* Sections */
+    section { padding: 2.8rem 1.1rem 3.8rem; }
+    .section-heading { font-size: clamp(1.9rem, 8.5vw, 2.6rem); margin-bottom: 1.8rem; }
+    .section-label { font-size: .6rem; }
+    .divider { margin: 0 1.1rem; max-width: calc(100% - 2.2rem); }
+
+    /* About */
+    #about { padding-left: 1.1rem; padding-right: 1.1rem; }
+    .about-header { margin-bottom: 1.6rem; padding-bottom: 1.3rem; }
+    .about-row-1 { gap: 1.4rem; padding-bottom: 1.6rem; margin-bottom: 1.4rem; }
+    .about-col-bio p { font-size: .88rem; line-height: 1.8; }
+    .about-col-tags { padding: 1rem 1.1rem; }
+    .about-tag-item { font-size: .74rem; padding: .65rem 0; }
+    .about-row-2 { gap: 1rem; }
+    .contact-block { padding: 1.3rem 1.1rem; }
+    .about-skills-box { padding: 1.3rem 1.1rem; }
+    .contact-block h3, .about-skills-box h3 { font-size: 1.25rem; }
+    .contact-item { font-size: .8rem; gap: .6rem; word-break: break-all; }
+    .contact-sub { font-size: .66rem; }
+    .availability-badge { font-size: .6rem; padding: .42rem .75rem; }
+
+    /* Experience */
+    .exp-item { padding: 1.8rem 0; gap: .7rem; }
+    .exp-co { font-size: 1.2rem; }
+    .exp-role { font-size: 1rem; }
+    .exp-bullets li { font-size: .82rem; line-height: 1.55; }
+    .exp-dates { font-size: .64rem; }
+    .exp-tag { font-size: .56rem; }
+
+    /* Education */
+    .edu-grid { gap: .9rem; }
+    .edu-card { padding: 1.3rem 1.1rem; }
+    .edu-degree { font-size: 1.1rem; }
+    .edu-inst { font-size: .7rem; }
+    .edu-detail { font-size: .77rem; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .skill-cat { padding: 1.3rem 1.1rem; }
+    .skill-list li { font-size: .83rem; }
+    .tools-row { padding-top: 1.8rem; }
+    .tools-bubbles { grid-template-columns: repeat(3, 1fr); }
+    .tool-chip { font-size: .66rem; padding: .72rem .3rem; }
+
+    /* Footer */
+    #footer-section { padding: 2.2rem 1.1rem; gap: 1.6rem; }
+    .philosophy-block { padding: 1.4rem 1.3rem 1.2rem; }
+    .philosophy-block blockquote { font-size: clamp(.8rem, 3.6vw, .98rem); }
+    .footer-name { font-size: 8px; }
+    .footer-tagline { font-size: .6rem; }
+    .footer-copyright { padding: .9rem 1rem 1.6rem; font-size: .58rem; }
+
+    /* Drawer */
+    .nav-drawer { gap: 1.8rem; }
+    .nav-drawer a { font-size: 2.2rem; }
+  }
+
+  /* ── 390px: iPhone 14 / standard phones ─────────────── */
+  @media (max-width: 390px) {
+    #hero { padding: 54px 1rem 1.8rem; }
+    .hero-name { font-size: clamp(1.5rem, 5.8vw, 2.8rem); }
+    .hero-title { font-size: .78rem; }
+    .hero-marquee-wrap { left: -1rem; width: calc(100% + 2rem); }
+    .stat { padding: .75rem .3rem .65rem; }
+    .stat-val { font-size: 1.1rem; }
+    .stat-label { font-size: .44rem; }
+    .stat-icon svg { width: 11px; height: 11px; }
+    section { padding: 2.4rem 1rem 3.2rem; }
+    .section-heading { font-size: clamp(1.8rem, 9vw, 2.2rem); }
+    .about-col-bio p { font-size: .84rem; }
+    .tools-bubbles { grid-template-columns: repeat(2, 1fr); }
+    .nav-drawer a { font-size: 2rem; }
+  }
+
+  /* ── 360px: iPhone SE / small Android ───────────────── */
+  @media (max-width: 360px) {
+    nav { padding: .45rem .8rem; }
+    .hero-name { font-size: clamp(1.4rem, 5.5vw, 2.4rem); }
+    .hero-title { font-size: .75rem; }
+    .stat-val { font-size: 1rem; }
+    .stat-label { font-size: .42rem; }
+    .exp-co { font-size: 1rem; }
+    .exp-role { font-size: .92rem; }
+    .edu-degree { font-size: 1rem; }
+    .contact-block h3, .about-skills-box h3 { font-size: 1.1rem; }
+    .nav-drawer a { font-size: 1.8rem; }
+    .nav-drawer { gap: 1.4rem; }
+  }
+
+  /* ─── SIDE NAV DOTS ─────────────────────────────────── */
+  #side-nav { display: none !important; }
+  /* Large desktop enhancement */
+  @media (min-width: 1400px) {
+    #hero { height: 100vh; padding: 56px 4rem 2rem; }
+    .hero-marquee-wrap { left: -4rem; width: calc(100% + 8rem); }
+    .about-grid { grid-template-columns: 1fr 480px; }
+  }
+  /* Standard desktop — full-height hero + row layout above tablet breakpoint */
+  @media (min-width: 769px) {
+    #hero { height: 100vh; }
+    .hero-title-row { flex-direction: row; }
+    .hero-name-block { flex: none; width: 100%; }
+    .about-row-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .side-dot {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+  }
+  .side-dot-label {
+    font-size: .58rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity .2s, transform .2s, color .2s;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .side-dot-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dim);
+    border: 1px solid var(--muted);
+    transition: background .25s, border-color .25s, transform .25s, box-shadow .25s;
+    flex-shrink: 0;
+  }
+  .side-dot:hover .side-dot-pip,
+  .side-dot.active .side-dot-pip {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.45);
+    box-shadow: 0 0 8px rgba(200,150,62,.5);
+  }
+  .side-dot:hover .side-dot-label,
+  .side-dot.active .side-dot-label {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--gold);
+  }
+  .side-dot.active .side-dot-label {
+    color: var(--gold-lt);
+  }
+  @media (max-width: 900px) {
+    #side-nav { display: none; }
+  }
+
+  /* Ticker visible at all widths — no breakpoint suppression needed now */
+
+</style>
+</head>
+
+<body>
+
+<!-- GRAIN: CSS-only, no JS loop -->
+<div id="grain" aria-hidden="true"></div>
+
+<!-- CURSOR (shown only on pointer devices via JS) -->
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress" role="progressbar" aria-hidden="true"></div>
+
+<!-- MOBILE/DESKTOP NAV DRAWER -->
+<div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
+  <a href="#about"      onclick="closeDrawer()">About</a>
+  <a href="#experience" onclick="closeDrawer()">Experience</a>
+  <a href="#education"  onclick="closeDrawer()">Education</a>
+  <a href="#skills"     onclick="closeDrawer()">Skills</a>
+  <a class="drawer-cta" href="/cdn-cgi/l/email-protection#a3d0cbc2d1cecad0d7cbc2d3c2cfd6cae3c4cec2cacf8dc0ccce" onclick="closeDrawer()">Get in Touch</a>
+</div>
+
+<!-- NAV: logo · ticker · burger -->
+<nav id="nav" role="navigation">
+  <a href="#" class="nav-logo" aria-label="Home">
+    <div class="logo-wrap">
+      <svg class="logo-orbits" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="40" r="34" stroke="rgba(200,150,62,0.35)" stroke-width="1" stroke-dasharray="3 5" class="orbit orbit-1"/>
+        <circle cx="40" cy="40" r="24" stroke="rgba(200,150,62,0.2)" stroke-width="1" stroke-dasharray="2 6" class="orbit orbit-2"/>
+        <circle cx="40" cy="6" r="2.5" fill="var(--gold)" class="dot dot-outer"/>
+        <circle cx="40" cy="16" r="1.8" fill="var(--gold-lt)" opacity="0.6" class="dot dot-inner"/>
+      </svg>
+      <span class="logo-text">SP</span>
+    </div>
+  </a>
+
+  <!-- IST clock — always centred -->
+  <div class="nav-ticker" id="nav-ticker" aria-label="Current GMT and IST time">
+    <div class="nav-ticker-inner">
+      <span class="nav-ticker-dot"></span>
+      <div class="nav-ticker-text">
+        <span class="nav-ticker-label">GMT</span>
+        <span class="nav-ticker-count" id="nav-countdown-gmt">—</span>
+      </div>
+      <div class="nav-ticker-sep"></div>
+      <div class="nav-ticker-text">
+        <span class="nav-ticker-label">IST</span>
+        <span class="nav-ticker-count" id="nav-countdown-ist">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hamburger — always shown -->
+  <button class="nav-burger" id="navBurger" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-line" aria-hidden="true"></div>
+  <div class="hero-bg-line" aria-hidden="true"></div>
+
+  <!-- Marquee — sits naturally above hero content, filling dead space -->
+  <div class="hero-marquee-wrap" aria-hidden="true">
+    <div class="hero-marquee-track">
+      <!-- duplicated twice so the loop is seamless -->
+      <div class="hero-marquee-inner">
+        <span class="marquee-item">Customer Experience</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">CX Operations</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item">Process Design</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">Escalation Management</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item">Root Cause Analysis</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">Data Storytelling</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item">SLA Compliance</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">Workflow Automation</span>
+        <span class="marquee-sep">◆</span>
+      </div>
+      <div class="hero-marquee-inner" aria-hidden="true">
+        <span class="marquee-item">Customer Experience</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">CX Operations</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item">Process Design</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">Escalation Management</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item">Root Cause Analysis</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">Data Storytelling</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item">SLA Compliance</span>
+        <span class="marquee-sep">◆</span>
+        <span class="marquee-item accent">Workflow Automation</span>
+        <span class="marquee-sep">◆</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-title-row">
+      <div class="hero-name-block">
+        <p class="hero-eyebrow">CX &amp; Operations Specialist · Available for Hire</p>
+        <h1 class="hero-name">Sharmistha Palui</h1>
+        <p class="hero-title">
+          <span class="title-highlight">100K+ interactions</span> handled across voice, chat, and email — each one a data point, each one a person. I don't just resolve tickets; I trace patterns, rebuild broken workflows, and design systems that stop the same problem from surfacing twice. With a <strong>93% CSAT</strong> and an average handle time of <strong>2–3 minutes</strong>, the numbers hold — but the real work happens in the margins: the SOP that nobody updated, the escalation path that looped back to nowhere, the report that finally told the story leadership needed to hear. That's where I operate. Quietly, precisely, and with the kind of ownership that doesn't clock out.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <span class="stat-val">100K+</span>
+            <span class="stat-label">Interactions</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="stat-val">93%</span>
+            <span class="stat-label">Avg CSAT</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span class="stat-val">3+</span>
+            <span class="stat-label">Years in CX</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <span class="stat-val">2–3m</span>
+            <span class="stat-label">Avg AHT</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            <span class="stat-val">98%</span>
+            <span class="stat-label">SLA Adherence</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="stat-val">5+</span>
+            <span class="stat-label">Teams Supported</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="hero-scroll-hint">Scroll to explore</p>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <!-- Header strip -->
+  <div class="about-header">
+    <div class="about-header-left">
+      <p class="section-label">Profile</p>
+      <h2 class="section-heading" style="margin-bottom:0">The Intersection<br/>of CX, Data &amp; Ops</h2>
+    </div>
+    <div class="about-header-right">
+      CX &amp; Operations Specialist<br/>
+      Available for hire · Kolkata, IN
+    </div>
+  </div>
+
+  <!-- Body: two-row layout -->
+  <div class="about-body">
+
+    <!-- ROW 1: bio prose left, competency tags right -->
+    <div class="about-row-1">
+      <!-- Bio prose -->
+      <div class="about-col-bio">
+        <p>Customer experience professional with <strong>3+ years in high-volume, complex environments</strong> — I specialise in spotting patterns in the chaos, translating them into clear stories, and getting product, ops, and marketing on the same page to actually fix things, not just patch them. Whether it is a spike in escalations, a broken handoff between teams, or a metric that nobody can explain, I dig until I find the root, then build something that holds.</p>
+        <p>From cutting handling time to shaping onboarding content and mentoring new teammates, I blend <strong>data, empathy, and a calm-on-the-outside, nerd-on-the-inside approach</strong> to CX. My sweet spot is where sharp processes, thoughtful customer journeys, and ambitious growth targets all sit at the same table. I have led queue optimisation projects, rebuilt SOP libraries from scratch, and translated messy ticket data into board-ready insights — all while keeping <strong>CSAT above 93%</strong> and SLA adherence at <strong>98%</strong> across peak periods.</p>
+        <p>I complemented my operational track record with a <strong>MAJMC from Chandigarh University</strong> alongside certifications in Data Analytics and Digital Marketing — skills I bring directly into CX ops work. I am equally at home writing a process doc, building an n8n automation, or walking a stakeholder through a data story. The through-line is always the same: make the complex simple, and make the simple stick.</p>
+      </div>
+
+      <!-- Competency tag list -->
+      <div class="about-col-tags">
+        <p class="about-col-tags-heading">Core Competencies</p>
+        <div class="about-tag-item"><span class="about-tag-num">01</span>Process Design</div>
+        <div class="about-tag-item"><span class="about-tag-num">02</span>Root Cause Analysis</div>
+        <div class="about-tag-item"><span class="about-tag-num">03</span>CX Strategy</div>
+        <div class="about-tag-item"><span class="about-tag-num">04</span>Escalation Management</div>
+        <div class="about-tag-item"><span class="about-tag-num">05</span>Data Storytelling</div>
+        <div class="about-tag-item"><span class="about-tag-num">06</span>Cross-functional Ops</div>
+        <div class="about-tag-item"><span class="about-tag-num">07</span>Workflow Automation</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: contact box + skills-at-a-glance box -->
+    <div class="about-row-2">
+
+      <!-- Contact card -->
+      <div class="about-col-contact">
+        <div class="contact-block">
+          <h3>Let's Connect</h3>
+          <p class="contact-sub">Open to CX, Ops &amp; process-focused roles — let's talk.</p>
+          <a class="contact-item" href="/cdn-cgi/l/email-protection#abd8c3cad9c6c2d8dfc3cadbcac7dec2ebccc6cac2c785c8c4c6">
+            <span class="contact-icon">✉</span>
+            <span class="__cf_email__" data-cfemail="94e7fcf5e6f9fde7e0fcf5e4f5f8e1fdd4f3f9f5fdf8baf7fbf9">[email&#160;protected]</span>
+          </a>
+          <a class="contact-item" href="https://linkedin.com/in/sharmistha-palui" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon">in</span>
+            linkedin.com/in/sharmistha-palui
+          </a>
+          <a class="contact-item" href="https://github.com/spalui92" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon">⌥</span>
+            github.com/spalui92
+          </a>
+          <p class="contact-response">⟡ &nbsp;Typically responds within 24 hrs</p>
+          <div class="availability-badge" style="margin-top: auto;">
+            <span class="badge-dot"></span>
+            Available for CX Ops Roles
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills at a glance -->
+      <div class="about-skills-box">
+        <h3>Skills at a Glance</h3>
+        <div class="about-skills-cluster">
+          <div class="about-skills-cluster-group">
+            <p class="about-skills-cluster-label">CX &amp; Operations</p>
+            <div class="about-skills-chips">
+              <span class="about-skill-chip">Escalation Management</span>
+              <span class="about-skill-chip">SLA Compliance</span>
+              <span class="about-skill-chip">Workflow Automation</span>
+              <span class="about-skill-chip">Quality Assurance</span>
+            </div>
+          </div>
+          <div class="about-skills-cluster-group">
+            <p class="about-skills-cluster-label">Data &amp; Analysis</p>
+            <div class="about-skills-chips">
+              <span class="about-skill-chip">GA4</span>
+              <span class="about-skill-chip">Excel / Google Sheets</span>
+              <span class="about-skill-chip">User Feedback Analysis</span>
+              <span class="about-skill-chip">Data Reporting</span>
+            </div>
+          </div>
+          <div class="about-skills-cluster-group">
+            <p class="about-skills-cluster-label">Tools</p>
+            <div class="about-skills-chips">
+              <span class="about-skill-chip">Kustomer</span>
+              <span class="about-skill-chip">Notion</span>
+              <span class="about-skill-chip">Jira</span>
+              <span class="about-skill-chip">Slack</span>
+              <span class="about-skill-chip">n8n</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work History</p>
+  <h2 class="section-heading">Experience</h2>
+  <div class="exp-list">
+
+    <!-- Ultrahuman -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-co">Ultrahuman</span>
+        <span class="exp-dates">Jun 2025 – Aug 2025</span>
+        <span class="exp-tag">Full Time</span>
+      </div>
+      <div>
+        <p class="exp-role">User Experience Athlete</p>
+        <ul class="exp-bullets">
+          <li>Managed daily user feedback loops for a health-tech wearable, categorising and prioritising operational bottlenecks by frequency and user impact</li>
+          <li>Analysed onboarding journey data using <strong>GA4</strong> and <strong>Excel</strong> to surface friction points, delivering structured findings to product via <strong>Notion</strong></li>
+          <li>Escalated product bugs with supporting data and user impact context, influencing prioritisation in sprint planning</li>
+          <li>Maintained SLA compliance and top-tier service standards on <strong>Kustomer</strong>, resolving support tickets with high resolution accuracy</li>
+          <li>Closed the feedback loop between user-reported issues and product fixes through cross-functional collaboration with product and ops teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Club Feast -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-co">Club Feast</span>
+        <span class="exp-dates">Dec 2024 – Jan 2025</span>
+        <span class="exp-tag">Full Time</span>
+      </div>
+      <div>
+        <p class="exp-role">City Ops Analyst</p>
+        <ul class="exp-bullets">
+          <li>Coordinated full-time operations for a food-tech platform, managing logistics and customer support across active delivery zones</li>
+          <li>Tracked delivery performance for 4–5 partners using <strong>Google Sheets</strong>, identifying high-error zones and actioning fixes</li>
+          <li>Reduced customer wait times by restructuring the escalation matrix for complex queries, improving first-response routing</li>
+          <li>Documented SOPs for new delivery regions, standardising handoff protocols between delivery partners and the support team</li>
+          <li>Managed stakeholder comms across delivery partners and end-users via <strong>Outlook</strong> and <strong>Slack</strong>, ensuring SLA adherence</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Amazon -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-co">Amazon</span>
+        <span class="exp-dates">Mar 2022 – Nov 2024</span>
+        <span class="exp-tag">Full Time</span>
+      </div>
+      <div>
+        <p class="exp-role">Senior Associate, Selling Partner Support (T4 — Specialist Resolver)</p>
+        <ul class="exp-bullets">
+          <li>Resolved <strong>80–100 tickets daily</strong> across specialised resolver groups, maintaining <strong>90–95% CSAT</strong> across a 2.9-year tenure in one of the highest-complexity support tiers</li>
+          <li>Identified and escalated ~10 recurring system-level issues to the operations team, measurably reducing repetitive ticket volume across queues</li>
+          <li>Mentored 3–4 new associates on CRM workflows, communication protocols, and quality standards during onboarding cycles</li>
+          <li>Owned high-priority escalations end-to-end as the primary point of contact for multi-step, complex customer issues requiring cross-team coordination</li>
+          <li>Leveraged internal CRM tools and <strong>Excel</strong> to track issue patterns, surface trends, and support team-level performance reviews</li>
+          <li>Consistently exceeded individual KPIs for efficiency, resolution accuracy, and quality across all assigned queues — placing in the top tier within the resolver group</li>
+        </ul>
+        <p class="exp-note">T4 = Senior Specialist tier within Amazon SPS, handling escalated and edge-case seller issues outside standard support scope.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-heading">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <p class="edu-degree">MAJMC</p>
+      <p class="edu-inst">Chandigarh University</p>
+      <p class="edu-status ongoing">Ongoing · Expected 2026</p>
+      <p class="edu-detail">Digital storytelling, audience engagement, and media analytics — directly applied to CX content strategy and user communication design.</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">Certified Digital Marketing</p>
+      <p class="edu-inst">Digital Vidya · CDMM</p>
+      <p class="edu-status">Completed</p>
+      <p class="edu-detail">SEO, SEM, Social Media Strategy, Analytics, Content Marketing, and Conversion Optimisation.</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">Data Analytics</p>
+      <p class="edu-inst">Metvy · IIM-B Backed</p>
+      <p class="edu-status">Completed</p>
+      <p class="edu-detail">Statistical Analysis, Data Visualisation, Business Intelligence, and Python Fundamentals.</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">BA History (Honours)</p>
+      <p class="edu-inst">IGNOU</p>
+      <p class="edu-status">Completed</p>
+      <p class="edu-detail">Modern Indian History, Research Methodology, Critical Analysis — built the analytical backbone that feeds directly into process work.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Competencies</p>
+  <h2 class="section-heading">Skills &amp; Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <p class="skill-cat-title">CX &amp; Operations</p>
+      <ul class="skill-list">
+        <li>Customer Experience Management</li>
+        <li>Escalation &amp; Queue Management</li>
+        <li>SLA Monitoring &amp; Compliance</li>
+        <li>Process Documentation &amp; SOPs</li>
+        <li>Onboarding Support &amp; Enablement</li>
+        <li>Root Cause Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-title">Data &amp; Communication</p>
+      <ul class="skill-list">
+        <li>User Feedback Analysis</li>
+        <li>Data Reporting — Excel, GA4</li>
+        <li>Cross-functional Stakeholder Mgmt</li>
+        <li>CRM Management — Kustomer</li>
+        <li>Sprint Collaboration &amp; Bug Triage</li>
+        <li>Structured Written Communication</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-title">Adjacent Strengths</p>
+      <ul class="skill-list">
+        <li>SEO &amp; Content Strategy</li>
+        <li>Digital Marketing Analytics</li>
+        <li>Media &amp; Audience Storytelling</li>
+        <li>Workflow Automation — n8n</li>
+        <li>Statistical Data Analysis</li>
+        <li>Business Intelligence Reporting</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tools-row">
+    <p class="tools-label">Tools &amp; Platforms</p>
+    <div class="tools-bubbles">
+      <span class="tool-chip">Kustomer</span>
+      <span class="tool-chip">Notion</span>
+      <span class="tool-chip">Google Sheets</span>
+      <span class="tool-chip">Excel</span>
+      <span class="tool-chip">GA4</span>
+      <span class="tool-chip">Slack</span>
+      <span class="tool-chip">Outlook</span>
+      <span class="tool-chip">Jira</span>
+      <span class="tool-chip">n8n</span>
+      <span class="tool-chip learning">SQL</span>
+      <span class="tool-chip learning">Python</span>
+      <span class="tool-chip">Loom</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-section">
+  <div class="philosophy-block">
+    <blockquote>
+      <span class="q-line"><span class="quote-mark open">&ldquo;</span>Efficiency is doing things right; effectiveness is doing the right things.<span class="quote-mark close">&rdquo;</span></span>
+    </blockquote>
+    <cite>— Peter Drucker · Core Operating Philosophy</cite>
+  </div>
+  <div class="footer-right">
+    <p class="footer-name">SHARMISTHA PALUI</p>
+    <p class="footer-tagline">Data · Process · Customer Experience</p>
+  </div>
+</div>
+<p class="footer-copyright">© <span id="copy-year"></span> Sharmistha Palui · Built for impact</p>
+
+<!-- ═══════════════ SCRIPTS ═════════════════════════ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ── DETECT POINTER DEVICE → enable custom cursor ── */
+(function(){
+  // Only show custom cursor on non-touch, pointer-capable devices
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.body.classList.add('has-cursor');
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    let rafId = null;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      // Dot follows immediately via direct style (no rAF needed)
+      dot.style.left = mx + 'px';
+      dot.style.top  = my + 'px';
+    }, { passive: true });
+
+    // ✦ PERFORMANCE: single shared rAF for ring lerp only
+    function lerpRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      rafId = requestAnimationFrame(lerpRing);
+    }
+    lerpRing();
+  }
+})();
+
+/* ── SCROLL (passive + throttled) ─────────────────── */
+(function(){
+  const progress = document.getElementById('progress');
+  const nav      = document.getElementById('nav');
+  let ticking    = false;
+
+  function onScroll() {
+    const s   = document.documentElement;
+    const pct = s.scrollTop / (s.scrollHeight - s.clientHeight) * 100;
+    progress.style.width = pct + '%';
+    nav.classList.toggle('scrolled', s.scrollTop > 40);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      // ✦ PERFORMANCE: requestAnimationFrame throttle on scroll
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+/* ── SCROLL REVEAL (IntersectionObserver) ──────────── */
+(function(){
+  const items = document.querySelectorAll('.exp-item, .edu-card, .skill-cat');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+})();
+
+/* ── HERO NUMBER COUNTER (once on load, no loop) ── */
+(function(){
+  function animateStat(el, dur) {
+    const text   = el.dataset.original || el.textContent.trim();
+    el.dataset.original = text;
+    const num    = parseFloat(text.replace(/[^0-9.]/g, ''));
+    const suffix = text.replace(/[0-9.]/g, '').trim();
+    if (!num) return;
+    const ease = t => t < .5 ? 2*t*t : -1+(4-2*t)*t;
+    let start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const v = ease(p) * num;
+      el.textContent = (num % 1 === 0 ? Math.round(v) : v.toFixed(1)) + suffix;
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = text; // snap to final value, done
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener('load', function() {
+    const allStats = document.querySelectorAll('.stat-val');
+    allStats.forEach(function(el, i) {
+      setTimeout(function() { animateStat(el, 1000); }, 300 + i * 150);
+    });
+  });
+})();
+
+/* ── MOBILE HAMBURGER ──────────────────────────────── */
+const burger = document.getElementById('navBurger');
+const drawer = document.getElementById('navDrawer');
+
+function openDrawer() {
+  burger.classList.add('open');
+  drawer.classList.add('open');
+  burger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  burger.classList.remove('open');
+  drawer.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+burger.addEventListener('click', () => {
+  burger.classList.contains('open') ? closeDrawer() : openDrawer();
+});
+
+/* close drawer when any link inside it is clicked */
+document.querySelectorAll('#navDrawer a').forEach(a => {
+  a.addEventListener('click', closeDrawer);
+});
+
+/* ── SIDE NAV DOTS ─────────────────────────────────── */
+(function () {
+  const sections = [
+    { id: 'about',      label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'education',  label: 'Education' },
+    { id: 'skills',     label: 'Skills' },
+  ];
+
+  const rail = document.createElement('nav');
+  rail.id = 'side-nav';
+  rail.setAttribute('aria-label', 'Section quick-nav');
+  rail.innerHTML = sections.map(s => `
+    <a href="#${s.id}" class="side-dot" data-section="${s.id}" aria-label="${s.label}">
+      <span class="side-dot-pip"></span>
+      <span class="side-dot-label">${s.label}</span>
+    </a>`).join('');
+  document.body.appendChild(rail);
+
+  const dots    = rail.querySelectorAll('.side-dot');
+  const targets = sections.map(s => document.getElementById(s.id)).filter(Boolean);
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        dots.forEach(d => d.classList.remove('active'));
+        const active = rail.querySelector(`[data-section="${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  targets.forEach(t => io.observe(t));
+})();
+
+
+/* ── GMT + IST LIVE CLOCK ───────────────────────────── */
+(function () {
+  const gmtEl = document.getElementById('nav-countdown-gmt');
+  const istEl = document.getElementById('nav-countdown-ist');
+  if (!gmtEl || !istEl) return;
+
+  function fmt(date, offsetMs) {
+    const d = new Date(date.getTime() + offsetMs);
+    const h = d.getUTCHours();
+    const m = String(d.getUTCMinutes()).padStart(2, '0');
+    const s = String(d.getUTCSeconds()).padStart(2, '0');
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = String(h % 12 || 12).padStart(2, '0');
+    return h12 + ':' + m + ':' + s + ' ' + ampm;
+  }
+
+  function tick() {
+    const now = new Date();
+    gmtEl.textContent = fmt(now, 0);                  // GMT = UTC+0
+    istEl.textContent = fmt(now, 5.5 * 3600 * 1000);  // IST = UTC+5:30
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();-e 
+</script>
+</body>
+</html>
